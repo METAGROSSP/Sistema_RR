@@ -1,0 +1,56 @@
+<div class="container">
+
+  <h1>🏥 Sistema de Citas Médicas</h1>
+
+  <!-- CONTADOR -->
+  <div class="contador">
+    <h3>Total de citas: {{ totalCitas }}</h3>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="formulario">
+
+    <h2>Nueva Cita</h2>
+
+    <input type="text" placeholder="Paciente" [(ngModel)]="nuevoPaciente">
+    <input type="date" [(ngModel)]="nuevaFecha">
+    <input type="text" placeholder="Médico" [(ngModel)]="nuevoMedico">
+
+    <button (click)="agregarCita()">
+      ➕ Registrar Cita
+    </button>
+
+  </div>
+
+  <!-- TABLA -->
+  <div class="tabla">
+
+    <h2>Citas Registradas</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Paciente</th>
+          <th>Fecha</th>
+          <th>Médico</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let cita of citas">
+          <td>{{ cita.paciente }}</td>
+          <td>{{ cita.fecha }}</td>
+          <td>{{ cita.medico }}</td>
+          <td>
+            <button class="delete" (click)="eliminarCita(cita.id)">
+              ❌ Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
